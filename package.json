@@ -1,0 +1,8 @@
+{
+  "name": "gymlog",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ]
+}
