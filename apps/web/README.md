@@ -1,4 +1,30 @@
-# React + TypeScript + Vite
+# GymLog Web
+
+React-приложение GymLog с TypeScript, Vite, Hono, Bun и SSR.
+
+## Запуск
+
+```bash
+bun install
+bun run dev
+```
+
+Dev-сервер запускается через Vite. Не запускайте `server/index.tsx` напрямую: текущий SSR-handler использует Vite из `c.env.vite`.
+
+## Проверки
+
+```bash
+bun run lint
+bun run build
+```
+
+## Документация
+
+- [Теория и текущая реализация SSR](./docs/ssr.md)
+
+<!-- Original Vite template notes retained below for reference. -->
+
+## Vite template notes
 
 This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
 

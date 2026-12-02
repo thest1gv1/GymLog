@@ -1,5 +1,5 @@
-function App() {
-  return <h1>GymLog</h1>
-}
+import { AppRouter } from "./router/index.tsx";
 
-export default App
+export default function App() {
+  return <AppRouter />;
+}

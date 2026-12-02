@@ -1,0 +1,36 @@
+:root,
+.light,
+[data-theme="light"] {
+  --background: #f4f4f5;
+  --foreground: #181818;
+  --surface: #ffffff;
+  --default: #e4e4e7;
+  --muted: #727272;
+  --accent: #b8f35a;
+  --accent-foreground: #080d02;
+}
+
+.dark,
+[data-theme="dark"] {
+  --background: #060606;
+  --foreground: #fcfcfc;
+  --surface: #232323;
+  --default: #272727;
+  --muted: #a0a0a0;
+  --accent: #b8f35a;
+  --accent-foreground: #080d02;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-default: var(--default);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+}
+
+@theme {
+  --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
+}

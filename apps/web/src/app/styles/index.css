@@ -1,0 +1,11 @@
+@import "tailwindcss";
+@import "@heroui/styles";
+@import "./fonts.css";
+@import "./theme.css";
+
+
+
+html {
+  font-family: var(--font-sans);
+  font-synthesis: none;
+}

@@ -1,5 +1,9 @@
 # gymlog
 
+## Документация
+
+- [Roadmap проекта](./docs/roadmap.md)
+
 To install dependencies:
 
 ```bash
