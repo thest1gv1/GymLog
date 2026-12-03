@@ -1,3 +1,10 @@
+import { PagePlaceholder } from "@/shared/ui/page-placeholder";
+
 export function HomePage() {
-  return <h1 className="text-red-600">Главная</h1>;
+  return (
+    <PagePlaceholder
+      title="Главная"
+      description="Здесь появится сводка по тренировкам и быстрый старт."
+    />
+  );
 }
