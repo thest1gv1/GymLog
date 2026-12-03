@@ -2,6 +2,7 @@
 
 ## Документация
 
+- [Технологический стек](./docs/tech-stack.md)
 - [Roadmap проекта](./docs/roadmap.md)
 
 To install dependencies:
