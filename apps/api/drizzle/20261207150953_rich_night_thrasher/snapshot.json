@@ -1,0 +1,830 @@
+{
+  "type": "base",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "f8d7251c-0682-4992-a1c5-77a6e6a9e012",
+  "prevIds": [
+    "00000000-0000-0000-0000-000000000000"
+  ],
+  "footprints": [
+    {
+      "statementType": "create_enum",
+      "statementTarget": [
+        "enum",
+        "public",
+        "workout_status"
+      ],
+      "writes": [
+        "s|enum|public.workout_status",
+        "n|enum|public.workout_status",
+        "e|enum|public.workout_status",
+        "n|type|public.workout_status"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "users"
+      ],
+      "writes": [
+        "s|tbl|public.users",
+        "n|tbl|public.users",
+        "e|tbl|public.users",
+        "n|rel|public.users",
+        "n|type|public.users",
+        "n|rel|public.users_pkey"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "workout_exercises"
+      ],
+      "writes": [
+        "s|tbl|public.workout_exercises",
+        "n|tbl|public.workout_exercises",
+        "e|tbl|public.workout_exercises",
+        "n|rel|public.workout_exercises",
+        "n|type|public.workout_exercises",
+        "n|rel|public.workout_exercises_pkey"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "workout_sets"
+      ],
+      "writes": [
+        "s|tbl|public.workout_sets",
+        "n|tbl|public.workout_sets",
+        "e|tbl|public.workout_sets",
+        "n|rel|public.workout_sets",
+        "n|type|public.workout_sets",
+        "n|rel|public.workout_sets_pkey"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "workouts"
+      ],
+      "writes": [
+        "s|tbl|public.workouts",
+        "n|tbl|public.workouts",
+        "e|tbl|public.workouts",
+        "n|rel|public.workouts",
+        "n|type|public.workouts",
+        "n|rel|public.workouts_pkey"
+      ],
+      "reads": [
+        "n|sch|public",
+        "n|enum|public.workout_status"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "workout_exercises",
+        "workout_exercises_workout_position_idx"
+      ],
+      "writes": [
+        "s|idx|public.workout_exercises_workout_position_idx",
+        "n|idx|public.workout_exercises_workout_position_idx",
+        "e|idx|public.workout_exercises_workout_position_idx",
+        "n|rel|public.workout_exercises_workout_position_idx"
+      ],
+      "reads": [
+        "n|tbl|public.workout_exercises",
+        "n|sch|public",
+        "n|col|public.workout_exercises.workout_id",
+        "n|col|public.workout_exercises.position"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "workout_sets",
+        "workout_sets_exercise_position_idx"
+      ],
+      "writes": [
+        "s|idx|public.workout_sets_exercise_position_idx",
+        "n|idx|public.workout_sets_exercise_position_idx",
+        "e|idx|public.workout_sets_exercise_position_idx",
+        "n|rel|public.workout_sets_exercise_position_idx"
+      ],
+      "reads": [
+        "n|tbl|public.workout_sets",
+        "n|sch|public",
+        "n|col|public.workout_sets.workout_exercise_id",
+        "n|col|public.workout_sets.position"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "workouts",
+        "workouts_one_unfinished_per_user_idx"
+      ],
+      "writes": [
+        "s|idx|public.workouts_one_unfinished_per_user_idx",
+        "n|idx|public.workouts_one_unfinished_per_user_idx",
+        "e|idx|public.workouts_one_unfinished_per_user_idx",
+        "n|rel|public.workouts_one_unfinished_per_user_idx"
+      ],
+      "reads": [
+        "n|tbl|public.workouts",
+        "n|sch|public",
+        "n|col|public.workouts.user_id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "workout_exercises"
+      ],
+      "writes": [
+        "s|fk|public.workout_exercises.workout_exercises_workout_id_workouts_id_fkey",
+        "n|fk|public.workout_exercises.workout_exercises_workout_id_workouts_id_fkey",
+        "e|fk|public.workout_exercises.workout_exercises_workout_id_workouts_id_fkey",
+        "n|con|public.workout_exercises.workout_exercises_workout_id_workouts_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.workout_exercises",
+        "n|sch|public",
+        "n|tbl|public.workouts",
+        "n|sch|public",
+        "n|col|public.workout_exercises.workout_id",
+        "n|col|public.workouts.id",
+        "e|uniqueness|public.workouts.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "workout_sets"
+      ],
+      "writes": [
+        "s|fk|public.workout_sets.workout_sets_workout_exercise_id_workout_exercises_id_fkey",
+        "n|fk|public.workout_sets.workout_sets_workout_exercise_id_workout_exercises_id_fkey",
+        "e|fk|public.workout_sets.workout_sets_workout_exercise_id_workout_exercises_id_fkey",
+        "n|con|public.workout_sets.workout_sets_workout_exercise_id_workout_exercises_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.workout_sets",
+        "n|sch|public",
+        "n|tbl|public.workout_exercises",
+        "n|sch|public",
+        "n|col|public.workout_sets.workout_exercise_id",
+        "n|col|public.workout_exercises.id",
+        "e|uniqueness|public.workout_exercises.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "workouts"
+      ],
+      "writes": [
+        "s|fk|public.workouts.workouts_user_id_users_id_fkey",
+        "n|fk|public.workouts.workouts_user_id_users_id_fkey",
+        "e|fk|public.workouts.workouts_user_id_users_id_fkey",
+        "n|con|public.workouts.workouts_user_id_users_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.workouts",
+        "n|sch|public",
+        "n|tbl|public.users",
+        "n|sch|public",
+        "n|col|public.workouts.user_id",
+        "n|col|public.users.id",
+        "e|uniqueness|public.users.id"
+      ]
+    }
+  ],
+  "ddl": [
+    {
+      "schema": "public",
+      "name": "users",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "workout_exercises",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "workout_sets",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "workouts",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "workout_status",
+      "values": [
+        "in_progress",
+        "paused",
+        "completed",
+        "cancelled"
+      ],
+      "entityType": "enums"
+    },
+    {
+      "schema": "public",
+      "table": "users",
+      "name": "id",
+      "type": "uuid",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "uuidv7()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "users",
+      "name": "created_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "users",
+      "name": "updated_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "workout_exercises",
+      "name": "id",
+      "type": "uuid",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "uuidv7()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "workout_exercises",
+      "name": "workout_id",
+      "type": "uuid",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "workout_exercises",
+      "name": "name",
+      "type": "varchar(100)",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "workout_exercises",
+      "name": "position",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "workout_exercises",
+      "name": "created_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "workout_exercises",
+      "name": "updated_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "workout_sets",
+      "name": "id",
+      "type": "uuid",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "uuidv7()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "workout_sets",
+      "name": "workout_exercise_id",
+      "type": "uuid",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "workout_sets",
+      "name": "weight",
+      "type": "numeric(6,2)",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "'0'",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "workout_sets",
+      "name": "reps",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "1",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "workout_sets",
+      "name": "position",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "workout_sets",
+      "name": "created_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "workout_sets",
+      "name": "updated_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "workouts",
+      "name": "id",
+      "type": "uuid",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "uuidv7()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "workouts",
+      "name": "user_id",
+      "type": "uuid",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "workouts",
+      "name": "title",
+      "type": "varchar(100)",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "'Новая тренировка'",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "workouts",
+      "name": "status",
+      "type": "workout_status",
+      "typeSchema": "public",
+      "notNull": true,
+      "dimensions": 0,
+      "default": "'in_progress'",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "workouts",
+      "name": "started_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "workouts",
+      "name": "paused_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "workouts",
+      "name": "paused_duration_seconds",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "0",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "workouts",
+      "name": "completed_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "workouts",
+      "name": "cancelled_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "workouts",
+      "name": "deleted_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "workouts",
+      "name": "created_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "workouts",
+      "name": "updated_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "workout_exercises",
+      "name": "workout_exercises_workout_position_idx",
+      "nameExplicit": true,
+      "columns": [
+        {
+          "value": "workout_id",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        },
+        {
+          "value": "position",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        }
+      ],
+      "isUnique": true,
+      "where": null,
+      "with": "",
+      "method": "btree",
+      "entityType": "indexes"
+    },
+    {
+      "schema": "public",
+      "table": "workout_sets",
+      "name": "workout_sets_exercise_position_idx",
+      "nameExplicit": true,
+      "columns": [
+        {
+          "value": "workout_exercise_id",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        },
+        {
+          "value": "position",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        }
+      ],
+      "isUnique": true,
+      "where": null,
+      "with": "",
+      "method": "btree",
+      "entityType": "indexes"
+    },
+    {
+      "schema": "public",
+      "table": "workouts",
+      "name": "workouts_one_unfinished_per_user_idx",
+      "nameExplicit": true,
+      "columns": [
+        {
+          "value": "user_id",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        }
+      ],
+      "isUnique": true,
+      "where": "\"status\" in ('in_progress', 'paused')",
+      "with": "",
+      "method": "btree",
+      "entityType": "indexes"
+    },
+    {
+      "schema": "public",
+      "table": "workout_exercises",
+      "name": "workout_exercises_workout_id_workouts_id_fkey",
+      "nameExplicit": false,
+      "columns": [
+        "workout_id"
+      ],
+      "schemaTo": "public",
+      "tableTo": "workouts",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "CASCADE",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "workout_sets",
+      "name": "workout_sets_workout_exercise_id_workout_exercises_id_fkey",
+      "nameExplicit": false,
+      "columns": [
+        "workout_exercise_id"
+      ],
+      "schemaTo": "public",
+      "tableTo": "workout_exercises",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "CASCADE",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "workouts",
+      "name": "workouts_user_id_users_id_fkey",
+      "nameExplicit": false,
+      "columns": [
+        "user_id"
+      ],
+      "schemaTo": "public",
+      "tableTo": "users",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "NO ACTION",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "users",
+      "name": "users_pkey",
+      "columns": [
+        "id"
+      ],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "workout_exercises",
+      "name": "workout_exercises_pkey",
+      "columns": [
+        "id"
+      ],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "workout_sets",
+      "name": "workout_sets_pkey",
+      "columns": [
+        "id"
+      ],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "workouts",
+      "name": "workouts_pkey",
+      "columns": [
+        "id"
+      ],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "workout_exercises",
+      "name": "workout_exercises_position_positive",
+      "value": "\"position\" >= 1",
+      "entityType": "checks"
+    },
+    {
+      "schema": "public",
+      "table": "workout_sets",
+      "name": "workout_sets_weight_range",
+      "value": "\"weight\" between 0 and 9999.99",
+      "entityType": "checks"
+    },
+    {
+      "schema": "public",
+      "table": "workout_sets",
+      "name": "workout_sets_reps_range",
+      "value": "\"reps\" between 1 and 999",
+      "entityType": "checks"
+    },
+    {
+      "schema": "public",
+      "table": "workout_sets",
+      "name": "workout_sets_position_positive",
+      "value": "\"position\" >= 1",
+      "entityType": "checks"
+    }
+  ]
+}
