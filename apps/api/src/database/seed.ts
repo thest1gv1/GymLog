@@ -4,8 +4,7 @@ import { environmentSchema } from '../config/environment.js';
 import { Pool } from 'pg';
 import { drizzle } from 'drizzle-orm/node-postgres';
 import { users } from './schema/index.js';
-
-const DEV_USER_ID = '00000000-0000-7000-8000-000000000001';
+import { DEV_USER_ID } from '../config/development.js';
 
 loadEnvFile(resolve(import.meta.dirname, '../../../../.env'));
 
