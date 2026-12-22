@@ -6,12 +6,12 @@ import type { ComponentType, SVGProps } from "react";
 import { NavLink } from "react-router";
 import { routes } from "@/shared/config/routes";
 
-interface NavigationItem {
+type NavigationItem = {
   label: string;
   to: string;
   icon: ComponentType<SVGProps<SVGSVGElement>>;
   end?: boolean;
-}
+};
 
 const navigationItems: NavigationItem[] = [
   { label: "Главная", to: routes.home, icon: House, end: true },

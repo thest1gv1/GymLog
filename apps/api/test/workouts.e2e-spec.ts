@@ -76,9 +76,10 @@ describe.skipIf(!databaseUrl)('Workouts (e2e)', () => {
     async (status) => {
       if (!app || !database) throw new Error('Test app was not initialized');
 
+      const title = 'Силовая тренировка';
       const { rows } = await database.query<{ id: string }>(
-        'INSERT INTO workouts (user_id, status) VALUES ($1, $2) RETURNING id',
-        [DEV_USER_ID, status],
+        'INSERT INTO workouts (user_id, status, title) VALUES ($1, $2, $3) RETURNING id',
+        [DEV_USER_ID, status, title],
       );
       const response = await request(app.getHttpServer())
         .get('/workouts/active')
@@ -86,6 +87,7 @@ describe.skipIf(!databaseUrl)('Workouts (e2e)', () => {
       expect(response.body).toMatchObject({
         id: rows[0].id,
         userId: DEV_USER_ID,
+        title,
         status,
       });
     },
