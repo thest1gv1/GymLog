@@ -22,7 +22,7 @@ const navigationItems: NavigationItem[] = [
 
 export function BottomNavigation() {
   return (
-    <div className="fixed inset-x-0 bottom-0 z-50 mx-auto flex h-26.25 w-full max-w-98.25 flex-col gap-2 bg-background px-4 py-2">
+    <div className="fixed inset-x-0 bottom-0 z-50 mx-auto flex h-26.25 w-full max-w-page flex-col gap-2 bg-background px-4 py-2">
       <nav
         aria-label="Основная навигация"
         className="flex h-17 shrink-0 gap-1 rounded-full bg-surface p-1.5 shadow-surface"

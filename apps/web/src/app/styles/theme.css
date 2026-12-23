@@ -33,4 +33,5 @@
 
 @theme {
   --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --container-page: 37.5rem;
 }
