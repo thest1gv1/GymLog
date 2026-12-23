@@ -7,10 +7,13 @@ import { DEV_USER_ID } from '../config/development.js';
 import { workouts } from '../database/schema/workouts.js';
 import { workoutExercises } from '../database/schema/workout-exercises.js';
 import { workoutSets } from '../database/schema/workout-sets.js';
+import type { relations } from '../database/relations.js';
 
 @Injectable()
 export class WorkoutsService {
-  constructor(@InjectDrizzle() private readonly db: NodePgDatabase) {}
+  constructor(
+    @InjectDrizzle() private readonly db: NodePgDatabase<typeof relations>,
+  ) {}
 
   async findActiveWorkout(): Promise<typeof workouts.$inferSelect | undefined> {
     const [workout] = await this.db
@@ -25,6 +28,30 @@ export class WorkoutsService {
       .limit(1);
 
     return workout;
+  }
+
+  async findWorkoutById(id: string) {
+    return this.db.query.workouts.findFirst({
+      where: {
+        id: { eq: id },
+        userId: DEV_USER_ID,
+        deletedAt: { isNull: true },
+      },
+      with: {
+        exercises: {
+          orderBy: {
+            position: 'asc',
+          },
+          with: {
+            sets: {
+              orderBy: {
+                position: 'asc',
+              },
+            },
+          },
+        },
+      },
+    });
   }
 
   async startWorkout() {

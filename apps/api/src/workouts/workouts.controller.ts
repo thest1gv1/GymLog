@@ -1,4 +1,11 @@
-import { Controller, Get, NotFoundException, Post } from '@nestjs/common';
+import {
+  Controller,
+  Get,
+  NotFoundException,
+  Param,
+  ParseUUIDPipe,
+  Post,
+} from '@nestjs/common';
 import { WorkoutsService } from './workouts.service.js';
 
 @Controller('workouts')
@@ -11,6 +18,17 @@ export class WorkoutsController {
 
     if (!workout) {
       throw new NotFoundException('No active workout');
+    }
+
+    return workout;
+  }
+
+  @Get(':id')
+  async getWorkout(@Param('id', ParseUUIDPipe) id: string) {
+    const workout = await this.workoutsService.findWorkoutById(id);
+
+    if (!workout) {
+      throw new NotFoundException('Workout not found');
     }
 
     return workout;
