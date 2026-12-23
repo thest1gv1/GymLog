@@ -9,8 +9,12 @@ import { startWorkout } from "../api/start-workout";
 
 export function ActiveWorkoutCard() {
   const navigate = useNavigate();
-
   const queryClient = useQueryClient();
+
+  const { data, isPending, isError, errorUpdatedAt, isFetching, refetch } = useQuery({
+    queryKey: ["active-workout"],
+    queryFn: getActiveWorkout,
+  });
 
   const mutation = useMutation({
     mutationFn: startWorkout,
@@ -23,11 +27,6 @@ export function ActiveWorkoutCard() {
         description: "Попробуй ещё раз.",
       });
     },
-  });
-
-  const { data, isPending, isError, errorUpdatedAt, isFetching, refetch } = useQuery({
-    queryKey: ["active-workout"],
-    queryFn: getActiveWorkout,
   });
 
   useEffect(() => {
