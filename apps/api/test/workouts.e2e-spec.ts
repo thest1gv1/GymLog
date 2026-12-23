@@ -9,6 +9,7 @@ import { Pool } from 'pg';
 import request from 'supertest';
 import type { App } from 'supertest/types.js';
 import { DEV_USER_ID } from '../src/config/development.js';
+import { WorkoutsService } from '../src/workouts/workouts.service.js';
 
 const databaseUrl = process.env.WORKOUTS_E2E_DATABASE_URL;
 
@@ -132,6 +133,86 @@ describe.skipIf(!databaseUrl)('Workouts (e2e)', () => {
     expect(first.body).toMatchObject({ id: expect.any(String) });
     expect(second.body).toMatchObject({ id: first.body.id });
   }, 12_000);
+
+  it.each(['in_progress', 'paused'])(
+    'adds exercises with unique positions and a first set to a %s workout',
+    async (status) => {
+      if (!app || !database) throw new Error('Test app was not initialized');
+
+      const service = app.get(WorkoutsService);
+      const workout = await service.startWorkout();
+      await database.query('UPDATE workouts SET status = $1 WHERE id = $2', [
+        status,
+        workout.id,
+      ]);
+
+      const client = request(app.getHttpServer());
+      const path = `/workouts/${workout.id}/exercises`;
+      const responses = await Promise.all([
+        client.post(path).expect(201),
+        client.post(path).expect(201),
+      ]);
+
+      expect(responses.map((response) => response.body.position)).toEqual(
+        expect.arrayContaining([2, 3]),
+      );
+      for (const { body } of responses) {
+        expect(body).toMatchObject({
+          id: expect.any(String),
+          workoutId: workout.id,
+          sets: [
+            { workoutExerciseId: body.id, position: 1, weight: 0, reps: 1 },
+          ],
+        });
+      }
+
+      const details = await service.findWorkoutById(workout.id);
+      expect(details?.exercises.map((exercise) => exercise.position)).toEqual([
+        1, 2, 3,
+      ]);
+      expect(
+        details?.exercises.map((exercise) => exercise.sets.length),
+      ).toEqual([1, 1, 1]);
+    },
+  );
+
+  it('rejects adding exercises to missing, deleted, foreign or inactive workouts', async () => {
+    if (!app || !database) throw new Error('Test app was not initialized');
+
+    const service = app.get(WorkoutsService);
+    const otherUserId = randomUUID();
+    await database.query('INSERT INTO users (id) VALUES ($1)', [otherUserId]);
+    const { rows } = await database.query<{ id: string }>(
+      'INSERT INTO workouts (user_id, status) VALUES ($1, $2) RETURNING id',
+      [otherUserId, 'in_progress'],
+    );
+
+    const client = request(app.getHttpServer());
+    const addExercise = (id: string) =>
+      client.post(`/workouts/${id}/exercises`);
+
+    await addExercise('invalid').expect(400);
+    await addExercise(randomUUID()).expect(404);
+    await addExercise(rows[0].id).expect(404);
+
+    const workout = await service.startWorkout();
+    await database.query('UPDATE workouts SET status = $1 WHERE id = $2', [
+      'completed',
+      workout.id,
+    ]);
+    await addExercise(workout.id).expect(409);
+
+    await database.query(
+      'UPDATE workouts SET deleted_at = now() WHERE id = $1',
+      [workout.id],
+    );
+    await addExercise(workout.id).expect(404);
+
+    const counts = await database.query(
+      'SELECT count(*)::int AS exercises FROM workout_exercises',
+    );
+    expect(counts.rows).toEqual([{ exercises: 1 }]);
+  });
 });
 
 async function waitForWorkoutInserts(database: Pool) {

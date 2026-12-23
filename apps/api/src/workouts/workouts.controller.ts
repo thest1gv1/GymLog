@@ -38,4 +38,9 @@ export class WorkoutsController {
   startWorkout() {
     return this.workoutsService.startWorkout();
   }
+
+  @Post(':id/exercises')
+  addExercise(@Param('id', ParseUUIDPipe) id: string) {
+    return this.workoutsService.addExercise(id);
+  }
 }
